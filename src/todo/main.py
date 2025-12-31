@@ -21,6 +21,7 @@ Available commands:
   update <id> "new title" "new description" - Update the title and description of the task
   list                     - Show all tasks with their status
   complete <id>            - Mark task as complete
+  incomplete <id>          - Mark task as incomplete
   help                     - Show this help message
   quit/exit                - Exit the application
         """
@@ -136,6 +137,22 @@ Available commands:
         except ValueError:
             print("Invalid task ID. Please provide a number.")
 
+    def handle_incomplete(self, args: List[str]):
+        """Handle the 'incomplete' command according to specification."""
+        if len(args) != 2:
+            print("Usage: incomplete <id>")
+            return
+
+        try:
+            task_id = int(args[1])
+            if self.service.mark_task_incomplete(task_id):
+                task = self.service.get_task_by_id(task_id)
+                print(f"Marked task as incomplete: {task}")
+            else:
+                print("Task not found.")
+        except ValueError:
+            print("Invalid task ID. Please provide a number.")
+
     def handle_quit(self, args: List[str]):
         """Handle the 'quit' command."""
         print("Goodbye!")
@@ -168,6 +185,8 @@ Available commands:
                     self.handle_list(parts)
                 elif command == "complete":
                     self.handle_complete(parts)
+                elif command == "incomplete":
+                    self.handle_incomplete(parts)
                 elif command in ["quit", "exit"]:
                     self.handle_quit(parts)
                 else:

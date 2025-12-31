@@ -1,33 +1,29 @@
-# Todo CLI Application
+# Phase I – Todo In-Memory Console App
 
-A command-line interface application for managing todo tasks, built with Python.
+This project is Phase I of the "Evolution of Todo" hackathon.
 
-## Overview
-
-This application allows users to manage their todo tasks through a simple command-line interface. It follows spec-driven development principles and uses in-memory storage for task management.
+## Tech Stack
+- Python 3.13+
+- Spec-Kit Plus
+- Claude Code
 
 ## Features
+- Add Task
+- View Tasks
+- Update Task
+- Delete Task
+- Mark Task Complete
 
-- Add new tasks
-- Delete existing tasks
-- Update task descriptions
-- View all tasks with their completion status
-- Mark tasks as complete/incomplete
-- Interactive command-line interface
-
-## Installation
-
-This application requires Python 3.13 or higher.
-
-1. Clone or download this repository
-2. Navigate to the project directory
+## Setup
+```bash
+python src/main.py
+```
 
 ## Usage
 
 To run the application:
 
 ```bash
-cd todo-cli
 python -m src.todo.main
 ```
 
@@ -40,6 +36,7 @@ python -m src.todo.main
 - `update <id> "new title" "new description"` - Update the title and description of the task
 - `list` - Show all tasks with their status
 - `complete <id>` - Mark task as complete
+- `incomplete <id>` - Mark task as incomplete (NEW!)
 - `help` - Show available commands
 - `quit` or `exit` - Exit the application
 
@@ -65,6 +62,9 @@ Task List:
 [1] [X] Buy groceries
 [2] [ ] Finish project report
 
+> incomplete 1
+Marked task as incomplete: [1] [ ] Buy groceries
+
 > quit
 Goodbye!
 ```
@@ -80,7 +80,3 @@ The application follows a clear separation of concerns:
 ## Development
 
 This project was developed using Claude Code following spec-driven development principles. All code was generated based on the specifications in the `specs/` directory.
-
-## License
-
-This project follows the principles outlined in Constitution.md for open development.
